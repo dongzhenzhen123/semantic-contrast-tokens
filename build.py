@@ -29,7 +29,21 @@ def generate():
     tw=['@theme inline {']+["  --color-"+k+": var(--ui-"+k+");" for k in palettes["light"]]+["}"]
     return {"tokens.css":"\n".join(css)+"\n","tailwind-v4.css":"\n".join(tw)+"\n","contrast.json":json.dumps(results,indent=2)+"\n"}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");check=p.parse_args().check
+    p=argparse.ArgumentParser()
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--check",action="store_true")
+    mode.add_argument("--table",nargs=3,metavar=("TEXT","ODD_ROW","EVEN_ROW"),help="Check normal text on two opaque row fills")
+    args=p.parse_args()
+    if args.table:
+        fg,odd,even=args.table
+        try:ratios=[ratio(fg,bg) for bg in (odd,even)]
+        except ValueError as exc:p.error(f"Expected a six-digit hex color: {exc}")
+        for label,value in zip(("odd","even"),ratios):
+            print(f"{label} {value:.4f}:1 {'PASS' if value>=4.5 else 'FAIL'}")
+        raise SystemExit(0 if min(ratios)>=4.5 else 1)
+    check=args.check
+    if check:
+        assert ratio("#767676","#ffffff")>=4.5>ratio("#777777","#ffffff")
     for name,text in generate().items():
         if check:
             if (D/name).read_text()!=text:raise SystemExit(name+" differs from build")
