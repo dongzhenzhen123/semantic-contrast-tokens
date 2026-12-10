@@ -1,0 +1,18 @@
+:root {
+  --ui-surface: #ffffff;
+  --ui-text: #172033;
+  --ui-muted: #46556c;
+  --ui-action: #17498a;
+  --ui-on-action: #ffffff;
+  --ui-border: #68778c;
+  --ui-focus: #7136a8;
+}
+[data-theme="dark"] {
+  --ui-surface: #101827;
+  --ui-text: #f4f7fb;
+  --ui-muted: #b1bed0;
+  --ui-action: #9bcaff;
+  --ui-on-action: #12243c;
+  --ui-border: #8191ac;
+  --ui-focus: #e1adff;
+}

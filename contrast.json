@@ -1,0 +1,42 @@
+{
+  "light text/surface": {
+    "ratio": 16.2685,
+    "minimum": 4.5
+  },
+  "light muted/surface": {
+    "ratio": 7.5639,
+    "minimum": 4.5
+  },
+  "light on-action/action": {
+    "ratio": 8.9117,
+    "minimum": 4.5
+  },
+  "light border/surface": {
+    "ratio": 4.5592,
+    "minimum": 3
+  },
+  "light focus/surface": {
+    "ratio": 7.5128,
+    "minimum": 3
+  },
+  "dark text/surface": {
+    "ratio": 16.5349,
+    "minimum": 4.5
+  },
+  "dark muted/surface": {
+    "ratio": 9.4296,
+    "minimum": 4.5
+  },
+  "dark on-action/action": {
+    "ratio": 9.1459,
+    "minimum": 4.5
+  },
+  "dark border/surface": {
+    "ratio": 5.5663,
+    "minimum": 3
+  },
+  "dark focus/surface": {
+    "ratio": 9.8334,
+    "minimum": 3
+  }
+}

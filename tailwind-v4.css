@@ -1,0 +1,9 @@
+@theme inline {
+  --color-surface: var(--ui-surface);
+  --color-text: var(--ui-text);
+  --color-muted: var(--ui-muted);
+  --color-action: var(--ui-action);
+  --color-on-action: var(--ui-on-action);
+  --color-border: var(--ui-border);
+  --color-focus: var(--ui-focus);
+}
